@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AutoML Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102d59;
+            --blue: #1763b5;
+            --blue-light: #53b7ed;
+            --primary: #2473c8;
+            --bg: #f3f7ff;
+            --text: #153765;
+            --muted: #8292aa;
+            --border: #e5edf7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: #263b59;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 27px 17px 20px;
+            background: linear-gradient(180deg, #102d59 0%, #1763b5 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(16,45,89,.10);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 38px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.25);
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .brand h4 {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: .3px;
+        }
+
+        .brand small {
+            color: #dceaff;
+            font-size: 10px;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            color: #a9c9ec;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 10px 13px;
+            margin-top: 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 12px;
+            color: #dceaff;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all .3s ease;
+            position: relative;
+        }
+
+        .sidebar a i {
+            width: 21px;
+            font-size: 16px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: white;
+            background: rgba(255,255,255,.17);
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active::before {
+            content: "";
+            position: absolute;
+            left: -17px;
+            width: 4px;
+            height: 25px;
+            background: white;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.13);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h5 {
+            color: var(--text);
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 17px 9px 10px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(30,70,120,.04);
+        }
+
+        .user-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg,#1763b5,#53b7ed);
+            font-size: 17px;
+        }
+
+        .user-box strong {
+            color: var(--text);
+            font-size: 12px;
+            display: block;
+        }
+
+        .user-box small {
+            display: block;
+            color: #8b9bb2;
+            font-size: 10px;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(115deg,#102d59 0%,#1763b5 55%,#53b7ed 100%);
+            border-radius: 22px;
+            padding: 38px 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 14px 35px rgba(23,99,181,.18);
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+            right: -65px;
+            top: -145px;
+            box-shadow: 0 0 0 35px rgba(255,255,255,.04),
+                        0 0 0 70px rgba(255,255,255,.035);
+        }
+
+        .welcome::after {
+            content: "\f544";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 85px;
+            bottom: -25px;
+            font-size: 125px;
+            color: rgba(255,255,255,.09);
+            transform: rotate(-12deg);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.20);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 11px;
+        }
+
+        .welcome p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #e5f3ff;
+            max-width: 560px;
+            margin-bottom: 23px;
+        }
+
+        .welcome a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            color: #1763b5;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .welcome a:hover {
+            background: #eaf3ff;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0,0,0,.12);
+        }
+
+        /* SECTION TITLE */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--text);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(30,70,120,.035);
+            transition: all .3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            right: -25px;
+            top: -25px;
+            background: #f1f7ff;
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 13px 28px rgba(30,90,160,.10);
+            border-color: #c8ddf8;
+        }
+
+        .stat-card:hover::after {
+            transform: scale(1.5);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #eaf3ff;
+            color: #2473c8;
+            font-size: 19px;
+        }
+
+        .stat-label {
+            color: #9aabc0;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #8b9bb2;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .85fr;
+            gap: 21px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 18px;
+            padding: 23px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(30,70,120,.035);
+            margin-bottom: 20px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 21px;
+        }
+
+        .panel-heading h5 {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .panel-heading h5 i {
+            color: var(--primary);
+        }
+
+        .panel-heading .panel-icon {
+            width: 34px;
+            height: 34px;
+            background: #eaf3ff;
+            color: #2473c8;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        /* TABLE */
+
+        .table {
+            font-size: 11px;
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f3f7ff;
+            color: #52749c;
+            font-weight: 600;
+            border: none;
+            padding: 14px 12px;
+            white-space: nowrap;
+        }
+
+        .table thead th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .table thead th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .table tbody td {
+            color: #60748e;
+            padding: 15px 12px;
+            border-color: #edf2fa;
+            white-space: nowrap;
+        }
+
+        .table tbody tr:hover td {
+            background: #f8fbff;
+        }
+
+        .empty {
+            text-align: center;
+            color: #91a2b8 !important;
+            padding: 40px 10px !important;
+            white-space: normal !important;
+        }
+
+        .empty i {
+            font-size: 30px;
+            color: #9cc6f2;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* QUICK ACTIONS */
+
+        .action {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px;
+            border: 1px solid #edf2fa;
+            border-radius: 13px;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all .3s ease;
+            background: #fff;
+        }
+
+        .action:last-child {
+            margin-bottom: 0;
+        }
+
+        .action:hover {
+            background: #f5f9ff;
+            border-color: #c8ddf8;
+            transform: translateX(4px);
+            box-shadow: 0 5px 14px rgba(30,90,160,.05);
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eaf3ff;
+            color: #2473c8;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            flex-shrink: 0;
+            transition: .3s;
+        }
+
+        .action:hover .action-icon {
+            background: linear-gradient(135deg,#1763b5,#53b7ed);
+            color: white;
+        }
+
+        .action h6 {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 0 4px;
+        }
+
+        .action p {
+            color: #8b9bb2;
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .action .arrow {
+            margin-left: auto;
+            color: #8ba9cc;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #9aabc0;
+            font-size: 10px;
+            padding: 25px 0 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand h4,
+            .brand small,
+            .sidebar a span,
+            .nav-label {
+                display: none;
+            }
+
+            .brand {
+                padding: 0;
+                justify-content: center;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .sidebar a.active::before {
+                left: -10px;
+            }
+
+            .main {
+                margin-left: 75px;
+                padding: 22px;
+            }
+        }
+
+        @media(max-width:550px) {
+            .stats-grid {
+                grid-template-columns: repeat(2,1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .welcome::after {
+                right: 10px;
+                font-size: 85px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .user-box {
+                padding: 8px 12px;
+            }
+
+            .topbar h5 {
+                font-size: 17px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+        }
+
+        @media(max-width:380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <div>
+            <h4>AutoML</h4>
+            <small>Machine Learning Studio</small>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <a href="{{ url_for('dashboard') }}" class="active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="{{ url_for('workspace') }}">
+        <i class="fa-solid fa-flask"></i>
+        <span>AutoML Studio</span>
+    </a>
+
+    <a href="{{ url_for('preprocessing') }}">
+        <i class="fa-solid fa-gears"></i>
+        <span>Preprocessing</span>
+    </a>
+
+    <a href="{{ url_for('prediction') }}">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Prediction</span>
+    </a>
+
+    <div class="nav-label">PREFERENCES</div>
+
+    <a href="{{ url_for('about') }}">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About Project</span>
+    </a>
+
+    <a href="{{ url_for('profile') }}">
+        <i class="fa-solid fa-user"></i>
+        <span>My Profile</span>
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h5>Dashboard Overview</h5>
+            <p>Welcome back! Here's your AI workspace overview.</p>
+        </div>
+
+        <div class="user-box">
+
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div>
+                <strong>{{ user_name|default('User') }}</strong>
+                <small>AutoML User</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome">
+
+        <div class="welcome-content">
+
+            <div class="welcome-tag">
+                <i class="fa-solid fa-sparkles"></i>
+                YOUR MACHINE LEARNING WORKSPACE
+            </div>
+
+            <h2>
+                Welcome to AutoML Pro!
+            </h2>
+
+            <p>
+                Build intelligent machine learning models, analyze your
+                datasets and generate predictions with a simple and
+                powerful workspace.
+            </p>
+
+            <a href="{{ url_for('workspace') }}">
+                <i class="fas fa-rocket"></i>
+                Explore Workspace
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="section-heading">
+
+        <div>
+            <h5 class="section-title">
+                <i class="fas fa-chart-pie me-2"></i>
+                Platform Statistics
+            </h5>
+
+            <p class="section-subtitle">
+                A quick overview of your machine learning activities
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <span class="stat-label">DATA</span>
+            </div>
+
+            <h3>{{ total_datasets|default(0) }}</h3>
+            <p>Total Datasets</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span class="stat-label">MODELS</span>
+            </div>
+
+            <h3>{{ total_models|default(0) }}</h3>
+            <p>Trained Models</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="fas fa-rotate"></i>
+                </div>
+                <span class="stat-label">ACTIVITY</span>
+            </div>
+
+            <h3>{{ total_trainings|default(0) }}</h3>
+            <p>Total Trainings</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <span class="stat-label">PERFORMANCE</span>
+            </div>
+
+            <h3>{{ best_score|default(0) }}</h3>
+            <p>Best Model Score</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOWER CONTENT -->
+
+    <div class="content-grid">
+
+
+        <!-- TRAINING HISTORY -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+
+                <h5>
+                    <i class="fas fa-clock me-2"></i>
+                    Recent Training History
+                </h5>
+
+                <div class="panel-icon">
+                    <i class="fas fa-chart-column"></i>
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Algorithm</th>
+                            <th>Problem Type</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in projects|default([]) %}
+
+                        <tr>
+
+                            <td>
+                                <i class="fas fa-file-csv me-2"
+                                   style="color:#2473c8;"></i>
+                                {{ item[2] }}
+                            </td>
+
+                            <td>{{ item[4] }}</td>
+
+                            <td>{{ item[3] }}</td>
+
+                            <td>{{ item[5] }}</td>
+
+                            <td>{{ item[7] }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                <i class="fas fa-folder-open"></i>
+                                No training history available yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+
+                <h5>
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Actions
+                </h5>
+
+                <div class="panel-icon">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+
+            <a href="{{ url_for('workspace') }}" class="action">
+
+                <div class="action-icon">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                </div>
+
+                <div>
+                    <h6>Upload Dataset</h6>
+                    <p>Import your CSV dataset</p>
+                </div>
+
+                <i class="fas fa-chevron-right arrow"></i>
+
+            </a>
+
+
+            <a href="{{ url_for('workspace') }}" class="action">
+
+                <div class="action-icon">
+                    <i class="fas fa-gears"></i>
+                </div>
+
+                <div>
+                    <h6>Train Model</h6>
+                    <p>Build a machine learning model</p>
+                </div>
+
+                <i class="fas fa-chevron-right arrow"></i>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction') }}" class="action">
+
+                <div class="action-icon">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+
+                <div>
+                    <h6>Make Prediction</h6>
+                    <p>Generate intelligent predictions</p>
+                </div>
+
+                <i class="fas fa-chevron-right arrow"></i>
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}" class="action">
+
+                <div class="action-icon">
+                    <i class="fas fa-user-gear"></i>
+                </div>
+
+                <div>
+                    <h6>My Profile</h6>
+                    <p>View your account details</p>
+                </div>
+
+                <i class="fas fa-chevron-right arrow"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        © 2026 AutoML Pro | Predictive Intelligence Platform
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

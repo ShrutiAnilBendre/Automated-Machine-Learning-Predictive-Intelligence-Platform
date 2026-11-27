@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Results | AutoML </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f3f7ff;
+            color: #263b59;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #102d59, #1763b5);
+            padding: 28px 18px;
+            color: white;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 42px;
+            text-align: center;
+        }
+
+        .brand i {
+            color: #70d7ff;
+            margin-right: 7px;
+        }
+
+        .brand span {
+            color: #70d7ff;
+        }
+
+        .menu-title {
+            color: #a9c8ee;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 20px 12px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            color: #dceaff;
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255,255,255,.17);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h2 {
+            color: #153765;
+            font-weight: 800;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #8292aa;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            padding: 9px 16px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(30,70,120,.06);
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg,#1763b5,#53b7ed);
+        }
+
+        .user-box strong {
+            font-size: 12px;
+            color: #153765;
+        }
+
+        .user-box small {
+            display: block;
+            color: #8b9bb2;
+            font-size: 10px;
+        }
+
+        /* BUTTONS */
+
+        .btn-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+            border: none;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(120deg,#1455a0,#287fe0);
+            color: white;
+            box-shadow: 0 5px 14px rgba(36,115,200,.18);
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(36,115,200,.27);
+        }
+
+        .btn-light-custom {
+            background: white;
+            color: #1763b5;
+            border: 1px solid #dce8f7;
+        }
+
+        .btn-light-custom:hover {
+            background: #eaf3ff;
+            color: #1455a0;
+            transform: translateY(-3px);
+        }
+
+        /* BEST MODEL BANNER */
+
+        .best-card {
+            position: relative;
+            overflow: hidden;
+            padding: 32px;
+            border-radius: 22px;
+            background: linear-gradient(120deg,#1455a0,#287fe0,#53b7ed);
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 30px rgba(35,105,190,.18);
+        }
+
+        .best-card::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 35px solid rgba(255,255,255,.09);
+            border-radius: 50%;
+            right: 70px;
+            top: -120px;
+        }
+
+        .best-label {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #e2f3ff;
+            margin-bottom: 12px;
+        }
+
+        .best-card h2 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .best-card p {
+            color: #e4f3ff;
+            font-size: 12px;
+        }
+
+        .score-box {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 18px;
+            padding: 17px;
+        }
+
+        .best-score {
+            font-size: 37px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .score-box small {
+            color: #e3f3ff;
+            font-size: 11px;
+        }
+
+        /* CARDS */
+
+        .metric-card,
+        .card-box {
+            background: white;
+            border: 1px solid #e8eef8;
+            border-radius: 18px;
+            padding: 23px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(30,70,120,.05);
+            transition: .3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30,90,160,.10);
+        }
+
+        .metric-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #eaf3ff;
+            color: #2473c8;
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .metric-card h6 {
+            color: #8292aa;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .metric-card h3 {
+            color: #153765;
+            font-size: 25px;
+            font-weight: 800;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #153765;
+            margin-bottom: 19px;
+        }
+
+        .section-title i {
+            color: #2473c8;
+            margin-right: 8px;
+        }
+
+        /* CHARTS */
+
+        .chart-container {
+            position: relative;
+            height: 290px;
+            width: 100%;
+        }
+
+        /* TABLE */
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f1f6ff;
+            color: #52749c;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 15px;
+            border: none;
+        }
+
+        .table tbody td {
+            color: #60748e;
+            font-size: 12px;
+            padding: 15px;
+            border-color: #edf2fa;
+        }
+
+        .table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .badge-success,
+        .badge-failed,
+        .badge-best {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e1f7ed;
+            color: #14865c;
+        }
+
+        .badge-failed {
+            background: #ffe9e9;
+            color: #c0392b;
+        }
+
+        .badge-best {
+            background: #e5f0ff;
+            color: #1763b5;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px !important;
+            color: #91a2b8 !important;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 28px;
+            color: #9cc6f2;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aabc0;
+            font-size: 11px;
+            margin-top: 35px;
+        }
+
+        @media(max-width:1100px) {
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width:850px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+            }
+
+            .brand i {
+                font-size: 23px;
+            }
+
+            .brand span,
+            .menu-title {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                font-size: 0;
+                padding: 14px 5px;
+            }
+
+            .nav-link i {
+                font-size: 18px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 20px;
+            }
+        }
+
+        @media(max-width:550px) {
+            .main-content {
+                padding: 14px;
+            }
+
+            .topbar h2 {
+                font-size: 21px;
+            }
+
+            .best-card {
+                padding: 22px;
+            }
+
+            .best-card h2 {
+                font-size: 21px;
+            }
+
+            .best-score {
+                font-size: 30px;
+            }
+
+            .metric-card {
+                padding: 15px;
+            }
+
+            .metric-card h3 {
+                font-size: 20px;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fa-solid fa-brain"></i>
+        AutoML <span>Pro</span>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="{{ url_for('dashboard') }}" class="nav-link">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('workspace') }}" class="nav-link">
+        <i class="fa-solid fa-layer-group"></i> AutoML Studio
+    </a>
+
+    <a href="{{ url_for('prediction') }}" class="nav-link">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Prediction
+    </a>
+
+    <p class="menu-title">INFORMATION</p>
+
+    <a href="{{ url_for('about') }}" class="nav-link">
+        <i class="fa-solid fa-circle-info"></i> About
+    </a>
+
+    <a href="{{ url_for('profile') }}" class="nav-link">
+        <i class="fa-solid fa-user"></i> Profile
+    </a>
+
+    <p class="menu-title">ACCOUNT</p>
+
+    <a href="{{ url_for('logout') }}" class="nav-link">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <!-- HEADER -->
+    <div class="topbar">
+
+        <div>
+            <h2><i class="fa-solid fa-chart-column me-2"></i>Model Results</h2>
+            <p class="subtitle">
+                Analyze, evaluate and compare your machine learning models.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a href="{{ url_for('workspace') }}" class="btn-custom btn-light-custom">
+                <i class="fa-solid fa-arrow-left"></i> Workspace
+            </a>
+
+            <a href="{{ url_for('download_report') }}" class="btn-custom btn-primary-custom">
+                <i class="fa-solid fa-file-pdf"></i> Download Report
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- BEST MODEL -->
+    <section class="best-card">
+
+        <div class="row align-items-center g-3">
+
+            <div class="col-md-8">
+
+                <div class="best-label">
+                    <i class="fa-solid fa-trophy me-2"></i>
+                    BEST PERFORMING MODEL
+                </div>
+
+                <h2>{{ best_algorithm }}</h2>
+
+                <p class="mb-0">
+                    {% if problem_type == "classification" %}
+                        Best classification model based on accuracy.
+                    {% else %}
+                        Best regression model based on R² score.
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+                <div class="score-box">
+                    <div class="best-score">
+                        {{ "%.2f"|format(score * 100) }}%
+                    </div>
+                    <small>Best Model Score</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRAINING SUMMARY -->
+    <h5 class="section-title">
+        <i class="fa-solid fa-chart-pie"></i>Training Summary
+    </h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4 col-6">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h6>Total Models</h6>
+                <h3>{{ total_models }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-6">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h6>Successful Models</h6>
+                <h3>{{ successful_models }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-6">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <h6>Failed Models</h6>
+                <h3>{{ failed_models }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE METRICS -->
+    {% if problem_type == "classification" %}
+
+        {% set best = namespace(value=None) %}
+
+        {% for item in results %}
+            {% if item.algorithm == best_algorithm and item.status == "Success" %}
+                {% set best.value = item %}
+            {% endif %}
+        {% endfor %}
+
+        {% if best.value %}
+
+            <h5 class="section-title">
+                <i class="fa-solid fa-chart-line"></i>Classification Performance
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h6>Accuracy</h6>
+                        <h3>{{ "%.2f"|format(best.value.accuracy * 100) }}%</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                        <h6>Precision</h6>
+                        <h3>{{ "%.2f"|format(best.value.precision * 100) }}%</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h6>Recall</h6>
+                        <h3>{{ "%.2f"|format(best.value.recall * 100) }}%</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                        <h6>F1 Score</h6>
+                        <h3>{{ "%.2f"|format(best.value.f1 * 100) }}%</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        {% set best = namespace(value=None) %}
+
+        {% for item in results %}
+            {% if item.algorithm == best_algorithm and item.status == "Success" %}
+                {% set best.value = item %}
+            {% endif %}
+        {% endfor %}
+
+        {% if best.value %}
+
+            <h5 class="section-title">
+                <i class="fa-solid fa-chart-line"></i>Regression Performance
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h6>R² Score</h6>
+                        <h3>{{ "%.4f"|format(best.value.r2) }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-arrows-left-right"></i></div>
+                        <h6>MAE</h6>
+                        <h3>{{ "%.4f"|format(best.value.mae) }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+                        <h6>MSE</h6>
+                        <h3>{{ "%.4f"|format(best.value.mse) }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-ruler"></i></div>
+                        <h6>RMSE</h6>
+                        <h3>{{ "%.4f"|format(best.value.rmse) }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <!-- CHARTS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-8">
+
+            <div class="card-box">
+
+                <h5 class="section-title">
+                    <i class="fa-solid fa-chart-column"></i>Model Comparison
+                </h5>
+
+                <div class="chart-container">
+                    <canvas id="modelChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card-box">
+
+                <h5 class="section-title">
+                    <i class="fa-solid fa-chart-pie"></i>Training Overview
+                </h5>
+
+                <div class="chart-container">
+                    <canvas id="overviewChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODEL COMPARISON TABLE -->
+    <div class="card-box mb-4">
+
+        <h5 class="section-title">
+            <i class="fa-solid fa-table"></i>Complete Model Comparison
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+
+                        {% if problem_type == "classification" %}
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1 Score</th>
+                        {% else %}
+                            <th>R² Score</th>
+                            <th>MAE</th>
+                            <th>MSE</th>
+                            <th>RMSE</th>
+                        {% endif %}
+
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in results %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ item.algorithm }}</strong>
+
+                                {% if item.algorithm == best_algorithm and item.status == "Success" %}
+                                    <span class="badge-best ms-1">Best</span>
+                                {% endif %}
+                            </td>
+
+                            {% if problem_type == "classification" %}
+
+                                <td>
+                                    {% if item.accuracy is defined %}
+                                        {{ "%.2f"|format(item.accuracy * 100) }}%
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.precision is defined %}
+                                        {{ "%.2f"|format(item.precision * 100) }}%
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.recall is defined %}
+                                        {{ "%.2f"|format(item.recall * 100) }}%
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.f1 is defined %}
+                                        {{ "%.2f"|format(item.f1 * 100) }}%
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                            {% else %}
+
+                                <td>
+                                    {% if item.r2 is defined %}
+                                        {{ "%.4f"|format(item.r2) }}
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.mae is defined %}
+                                        {{ "%.4f"|format(item.mae) }}
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.mse is defined %}
+                                        {{ "%.4f"|format(item.mse) }}
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.rmse is defined %}
+                                        {{ "%.4f"|format(item.rmse) }}
+                                    {% else %}N/A{% endif %}
+                                </td>
+
+                            {% endif %}
+
+                            <td>
+                                {% if item.status == "Success" %}
+                                    <span class="badge-success">
+                                        <i class="fa-solid fa-check me-1"></i>Success
+                                    </span>
+                                {% else %}
+                                    <span class="badge-failed">
+                                        <i class="fa-solid fa-xmark me-1"></i>Failed
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fa-solid fa-folder-open"></i>
+                                No model results available.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex gap-3 flex-wrap">
+
+        <a href="{{ url_for('prediction') }}" class="btn-custom btn-primary-custom">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Start Prediction
+        </a>
+
+        <a href="{{ url_for('workspace') }}" class="btn-custom btn-light-custom">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Train Another Dataset
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 AutoML Pro | Predictive Intelligence Platform
+    </div>
+
+</main>
+
+<!-- CHART JAVASCRIPT -->
+<script>
+
+    const results = {{ results | tojson }};
+    const problemType = {{ problem_type | tojson }};
+    const bestAlgorithm = {{ best_algorithm | tojson }};
+
+    const successfulResults = results.filter(
+        item => item.status === "Success"
+    );
+
+    const labels = successfulResults.map(
+        item => item.algorithm
+    );
+
+    let scores = [];
+
+    if (problemType === "classification") {
+
+        scores = successfulResults.map(
+            item => Number((item.accuracy * 100).toFixed(2))
+        );
+
+    } else {
+
+        scores = successfulResults.map(
+            item => Number((item.r2 * 100).toFixed(2))
+        );
+
+    }
+
+    // MODEL COMPARISON CHART
+
+    new Chart(document.getElementById("modelChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: labels,
+
+            datasets: [{
+
+                label: problemType === "classification"
+                    ? "Accuracy (%)"
+                    : "R² Score (×100)",
+
+                data: scores,
+
+                backgroundColor: labels.map(label =>
+                    label === bestAlgorithm
+                        ? "#1763b5"
+                        : "#8bb9e9"
+                ),
+
+                borderRadius: 8,
+                borderSkipped: false
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: "#153765",
+                    padding: 12,
+                    titleFont: {
+                        family: "Poppins"
+                    },
+                    bodyFont: {
+                        family: "Poppins"
+                    },
+                    callbacks: {
+                        label: function(context) {
+                            return context.parsed.y + "%";
+                        }
+                    }
+                }
+
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: "#edf2fa"
+                    },
+                    ticks: {
+                        color: "#8292aa"
+                    },
+                    title: {
+                        display: true,
+                        text: problemType === "classification"
+                            ? "Accuracy (%)"
+                            : "R² Score (×100)"
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: "#60748e",
+                        maxRotation: 45,
+                        minRotation: 0
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+    // TRAINING OVERVIEW CHART
+
+    const successfulCount = {{ successful_models }};
+    const failedCount = {{ failed_models }};
+
+    new Chart(document.getElementById("overviewChart"), {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: ["Successful", "Failed"],
+
+            datasets: [{
+
+                data: [successfulCount, failedCount],
+
+                backgroundColor: [
+                    "#2473c8",
+                    "#f08b8b"
+                ],
+
+                hoverOffset: 8,
+                borderWidth: 3,
+                borderColor: "#ffffff"
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "70%",
+
+            plugins: {
+
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        padding: 18,
+                        usePointStyle: true,
+                        font: {
+                            family: "Poppins",
+                            size: 11
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

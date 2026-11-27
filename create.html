@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Model Training Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .results-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .score {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #eef2ff;
+        }
+
+        .result-links a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="results-container">
+
+    <h1>Model Training Results</h1>
+
+    <!-- BEST MODEL -->
+
+    <div class="result-card">
+
+        <h2>Best Performing Model</h2>
+
+        <h3>{{ best_algorithm }}</h3>
+
+        <p>Problem Type: {{ problem_type | title }}</p>
+
+        <p>Model Score:</p>
+
+        <div class="score">
+            {{ score }}
+            {% if problem_type == "classification" %}
+                %
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <!-- MODEL COMPARISON -->
+
+    <div class="result-card">
+
+        <h2>Model Comparison</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        {% for key in results[0].keys() %}
+                            <th>{{ key | replace("_", " ") | title }}</th>
+                        {% endfor %}
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in results %}
+
+                    <tr>
+
+                        {% for value in row.values() %}
+
+                            <td>{{ value }}</td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="result-card result-links">
+
+        <h2>Next Step</h2>
+
+        <a href="{{ url_for('prediction') }}">
+            Make Prediction
+        </a>
+
+        <a href="{{ url_for('workspace') }}">
+            Train Another Model
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

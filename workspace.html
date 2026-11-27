@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace | AutoML Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1763b5;
+            --secondary: #2589d8;
+            --dark: #102d59;
+            --background: #f3f7ff;
+            --text: #263b59;
+            --muted: #71839d;
+            --border: #e1eaf5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR - MATCHED WITH PREDICTION CENTER */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 17px;
+            background: linear-gradient(180deg, #102d59, #1763b5);
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 5px 0 20px rgba(16,45,89,0.08);
+        }
+
+        .sidebar .brand {
+            padding: 5px 12px 30px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+        }
+
+        .sidebar .brand h4 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+            color: white;
+        }
+
+        .sidebar .brand span {
+            color: #65d0ff;
+        }
+
+        .sidebar .brand small {
+            font-size: 10px;
+            color: #c4dcf8;
+            letter-spacing: 1px;
+        }
+
+        .sidebar .menu-title {
+            font-size: 10px;
+            color: #a9c9ef;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 24px 12px 12px;
+            font-weight: 600;
+        }
+
+        /* UNIQUE SIDEBAR LINK CLASS */
+
+        .sidebar a.sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #dceaff;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a.sidebar-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .sidebar a.sidebar-link:hover,
+        .sidebar a.sidebar-link.active {
+            background: rgba(255,255,255,0.17);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar a.sidebar-link.active {
+            border-left: 3px solid #65d0ff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            font-weight: 750;
+            font-size: 25px;
+            margin: 0;
+            color: #173b68;
+        }
+
+        .user-profile {
+            background: white;
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(16, 45, 89, 0.04);
+            font-size: 12px;
+            font-weight: 600;
+            color: #31577f;
+        }
+
+        .card-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 18px rgba(30, 65, 110, 0.045);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #173b68;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .upload-area {
+            border: 2px dashed #9dc8ed;
+            background: #f5faff;
+            border-radius: 14px;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .upload-icon {
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 13px;
+            color: var(--text);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(23, 99, 181, 0.12);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #1763b5, #2589d8);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            padding: 11px 22px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, #124d91, #1763b5);
+            color: white;
+            box-shadow: 0 5px 14px rgba(23, 99, 181, 0.2);
+        }
+
+        .btn-light-custom {
+            background: #eaf4ff;
+            color: #1763b5;
+            border: 1px solid #d5e9fb;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-light-custom:hover {
+            background: #d9edff;
+            color: #102d59;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eaf4ff;
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat-value {
+            font-size: 23px;
+            font-weight: 750;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .best-model-card {
+            background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+            border: 1px solid #cfe4f8;
+            border-radius: 15px;
+            padding: 24px;
+        }
+
+        .best-model-name {
+            color: #1763b5;
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .table thead th {
+            background: #173b68;
+            color: white;
+            font-size: 12px;
+            padding: 14px 12px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+            font-size: 13px;
+            vertical-align: middle;
+            color: #344b69;
+        }
+
+        .table tbody tr.best-row {
+            background: #edf7ff;
+        }
+
+        .table tbody tr:hover {
+            background: #f5faff;
+        }
+
+        .badge-best {
+            background: #d9f2e5;
+            color: #12824c;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .badge-evaluated {
+            background: #eaf1f8;
+            color: #526b87;
+            padding: 7px 11px;
+            border-radius: 20px;
+        }
+
+        .alert {
+            border-radius: 12px;
+        }
+
+        .footer-note {
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 20px 10px;
+            }
+
+            .sidebar .brand {
+                padding: 5px 5px 25px;
+                text-align: center;
+            }
+
+            .sidebar .brand h4 {
+                font-size: 0;
+            }
+
+            .sidebar .brand h4 span {
+                font-size: 20px;
+            }
+
+            .sidebar .brand small,
+            .sidebar .menu-title {
+                display: none;
+            }
+
+            .sidebar a.sidebar-link {
+                justify-content: center;
+                padding: 14px 8px;
+                font-size: 0;
+            }
+
+            .sidebar a.sidebar-link i {
+                font-size: 18px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 576px) {
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .user-profile {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h4>Auto<span>ML</span></h4>
+        <small>MACHINE LEARNING STUDIO</small>
+    </div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('workspace') }}" class="sidebar-link active">
+        <i class="fa-solid fa-laptop-code"></i>
+        AutoML Studio
+    </a>
+
+    <a href="{{ url_for('preprocessing') }}" class="sidebar-link">
+        <i class="fa-solid fa-filter"></i>
+        Preprocessing
+    </a>
+
+    <a href="{{ url_for('prediction') }}" class="sidebar-link">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Prediction Center
+    </a>
+
+    <div class="menu-title">Account</div>
+
+    <a href="{{ url_for('profile') }}" class="sidebar-link">
+        <i class="fa-solid fa-user"></i>
+        My Profile
+    </a>
+
+    <a href="{{ url_for('about') }}" class="sidebar-link">
+        <i class="fa-solid fa-circle-info"></i>
+        About Project
+    </a>
+
+    <a href="{{ url_for('logout') }}" class="sidebar-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>Machine Learning Workspace</h2>
+            <p class="text-muted small mb-0">
+                Upload your dataset, train algorithms and compare performance.
+            </p>
+        </div>
+
+        <div class="user-profile">
+            <i class="fas fa-user-circle text-primary me-2"></i>
+            {{ session.get('full_name', 'User') }}
+        </div>
+
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- DATASET UPLOAD -->
+
+    <div class="card-box">
+
+        <div class="section-title">
+            <i class="fas fa-cloud-arrow-up text-primary me-2"></i>
+            Upload Dataset
+        </div>
+
+        <div class="section-description">
+            Upload your CSV file to start your machine learning project.
+        </div>
+
+        <form action="{{ url_for('upload') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="upload-area">
+
+                <div class="upload-icon">
+                    <i class="fas fa-file-csv"></i>
+                </div>
+
+                <h5 class="fw-bold">Choose your dataset</h5>
+
+                <p class="text-muted small">
+                    Supported format: CSV
+                </p>
+
+                <input type="file"
+                       name="dataset"
+                       class="form-control mx-auto"
+                       style="max-width:400px;"
+                       accept=".csv"
+                       required>
+
+                <button type="submit" class="btn btn-primary-custom mt-3">
+                    <i class="fas fa-upload me-2"></i>
+                    Upload Dataset
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- PREPROCESSING -->
+
+    <div class="card-box">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <div class="section-title">
+                    <i class="fas fa-sliders text-primary me-2"></i>
+                    Data Preprocessing
+                </div>
+
+                <div class="section-description mb-0">
+                    Clean and prepare your dataset before model training.
+                </div>
+            </div>
+
+            <a href="{{ url_for('preprocessing') }}"
+               class="btn btn-light-custom">
+
+                <i class="fas fa-arrow-right me-2"></i>
+                Open Preprocessing
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MODEL TRAINING -->
+
+    <div class="card-box">
+
+        <div class="section-title">
+            <i class="fas fa-gears text-primary me-2"></i>
+            Model Training
+        </div>
+
+        <div class="section-description">
+            Select your machine learning problem type and train the available algorithms.
+        </div>
+
+        <form action="{{ url_for('train') }}" method="POST">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Select Problem Type
+                    </label>
+
+                    <select name="problem_type"
+                            id="problem_type"
+                            class="form-select"
+                            required>
+
+                        <option value="">Choose problem type</option>
+                        <option value="classification">Classification</option>
+                        <option value="regression">Regression</option>
+                        <option value="anomaly detection">Anomaly Detection</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <button type="submit" class="btn btn-primary-custom w-100">
+                        <i class="fas fa-play me-2"></i>
+                        Train Models
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- TRAINING RESULTS -->
+
+    {% if training_completed %}
+
+    <div class="mb-4">
+
+        <h4 class="fw-bold mb-3">
+            <i class="fas fa-chart-line text-primary me-2"></i>
+            Training Results
+        </h4>
+
+        <!-- BEST MODEL -->
+
+        <div class="best-model-card mb-4">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <div class="text-muted small fw-semibold mb-2">
+                        <i class="fas fa-trophy text-warning me-2"></i>
+                        BEST PERFORMING MODEL
+                    </div>
+
+                    <div class="best-model-name">
+                        {{ best_model }}
+                    </div>
+
+                    <div class="text-muted small mt-2">
+                        Problem Type: {{ problem_type }}
+                    </div>
+
+                </div>
+
+                <div class="col-md-4 mt-3 mt-md-0">
+
+                    <div class="text-muted small">
+                        Best {{ metric_name }}
+                    </div>
+
+                    <div class="display-6 fw-bold text-primary">
+
+                        {% if problem_type == 'Classification' %}
+                            {{ "%.2f"|format(score * 100) }}%
+                        {% elif problem_type == 'Regression' %}
+                            {{ "%.4f"|format(score) }}
+                        {% else %}
+                            {{ "%.2f"|format(score) }}%
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ALGORITHM COMPARISON -->
+
+        {% if model_comparison %}
+
+        <div class="card-box">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <div>
+                    <div class="section-title">
+                        <i class="fas fa-ranking-star text-primary me-2"></i>
+                        Algorithm Performance Comparison
+                    </div>
+
+                    <div class="section-description mb-0">
+                        Comparison of all successfully evaluated algorithms.
+                    </div>
+                </div>
+
+                <span class="badge text-bg-primary">
+                    {{ model_comparison|length }} Algorithms
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle text-center">
+
+                    <thead>
+
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Algorithm</th>
+
+                            {% if problem_type == 'Classification' %}
+
+                                <th>Train Accuracy</th>
+                                <th>Test Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1 Score</th>
+
+                            {% elif problem_type == 'Regression' %}
+
+                                <th>Train R²</th>
+                                <th>Test R²</th>
+                                <th>MAE</th>
+                                <th>MSE</th>
+                                <th>RMSE</th>
+
+                            {% endif %}
+
+                            <th>Performance</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in model_comparison %}
+
+                        <tr class="{% if item.model == best_model %}best-row{% endif %}">
+
+                            <td>{{ loop.index }}</td>
+
+                            <td class="fw-semibold text-start">
+                                {{ item.model }}
+                            </td>
+
+                            {% if problem_type == 'Classification' %}
+
+                                <td>{{ item.train_accuracy }}%</td>
+
+                                <td class="fw-bold">
+                                    {{ item.test_accuracy }}%
+                                </td>
+
+                                <td>{{ item.precision }}%</td>
+
+                                <td>{{ item.recall }}%</td>
+
+                                <td>{{ item.f1_score }}%</td>
+
+                            {% elif problem_type == 'Regression' %}
+
+                                <td>{{ item.train_r2_score }}</td>
+
+                                <td class="fw-bold">
+                                    {{ item.test_r2_score }}
+                                </td>
+
+                                <td>{{ item.test_mae }}</td>
+
+                                <td>{{ item.test_mse }}</td>
+
+                                <td>{{ item.test_rmse }}</td>
+
+                            {% endif %}
+
+                            <td>
+
+                                {% if item.model == best_model %}
+
+                                    <span class="badge-best">
+                                        <i class="fas fa-trophy me-1"></i>
+                                        Best Model
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge-evaluated">
+                                        Evaluated
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="small text-muted mt-3">
+
+                <i class="fas fa-circle-info me-1"></i>
+
+                {% if problem_type == 'Classification' %}
+                    The best model is selected using the highest test accuracy.
+                {% elif problem_type == 'Regression' %}
+                    The best model is selected using the highest test R² score.
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- FOOTER -->
+
+    <div class="footer-note">
+        © 2026 AutoML Pro | Automated Machine Learning Platform
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

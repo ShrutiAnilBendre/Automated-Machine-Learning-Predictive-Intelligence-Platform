@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AutoML Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f3f7ff;
+            color: #263b59;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            background: linear-gradient(180deg, #102d59, #1763b5);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 42px;
+            padding-left: 10px;
+            color: white;
+            letter-spacing: .3px;
+        }
+
+        .brand i {
+            color: #70d7ff;
+            margin-right: 9px;
+        }
+
+        .brand span {
+            color: #70d7ff;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 8px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #b9d9fa;
+            margin-left: 35px;
+            margin-top: -3px;
+        }
+
+        .nav-link {
+            color: #dceaff;
+            padding: 13px 15px;
+            margin-bottom: 9px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.17);
+            transform: translateX(4px);
+        }
+
+        .logout-link {
+            margin-top: auto;
+            color: #ffdede;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px 45px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #153765;
+        }
+
+        .topbar p {
+            color: #8290a5;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(20,60,110,.07);
+            color: #24528c;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* PROFILE HERO */
+
+        .profile-hero {
+            background: linear-gradient(120deg,#1455a0,#287fe0,#53b7ed);
+            border-radius: 22px;
+            padding: 35px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(34,112,202,.18);
+        }
+
+        .profile-hero::before,
+        .profile-hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            pointer-events: none;
+        }
+
+        .profile-hero::before {
+            width: 260px;
+            height: 260px;
+            right: -70px;
+            top: -150px;
+        }
+
+        .profile-hero::after {
+            width: 150px;
+            height: 150px;
+            right: 150px;
+            bottom: -110px;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: white;
+            color: #1763b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 700;
+            border: 5px solid rgba(255,255,255,.45);
+            flex-shrink: 0;
+            z-index: 1;
+            box-shadow: 0 5px 18px rgba(0,0,0,.12);
+        }
+
+        .profile-details {
+            z-index: 1;
+        }
+
+        .profile-details h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-details p {
+            color: #e4f2ff;
+            font-size: 13px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .account-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.2);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,.2);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #173c6c;
+            margin: 30px 0 17px;
+        }
+
+        .section-heading i {
+            color: #2473c8;
+        }
+
+        /* INFORMATION CARDS */
+
+        .info-card {
+            background: white;
+            border: 1px solid #e8eef8;
+            border-radius: 17px;
+            padding: 23px;
+            height: 100%;
+            box-shadow: 0 5px 18px rgba(30,70,120,.045);
+            transition: .3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30,70,120,.10);
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #eaf3ff;
+            color: #2473c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .info-card small {
+            display: block;
+            color: #8b98aa;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .info-card h6 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #263c5c;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        /* SECURITY CARD */
+
+        .security-card {
+            background: white;
+            border: 1px solid #e8eef8;
+            border-radius: 17px;
+            padding: 10px 24px;
+            box-shadow: 0 5px 18px rgba(30,70,120,.045);
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+        }
+
+        .security-icon {
+            width: 42px;
+            height: 42px;
+            background: #eaf3ff;
+            color: #2473c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .security-item h6 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #263c5c;
+        }
+
+        .security-item p {
+            font-size: 10px;
+            color: #8996a8;
+            margin: 0;
+        }
+
+        .status {
+            margin-left: auto;
+            color: #159b68;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: #e8f8f1;
+            padding: 6px 11px;
+            border-radius: 20px;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn-custom {
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .btn-primary-custom {
+            background: #1769bd;
+            color: white;
+            border: 1px solid #1769bd;
+        }
+
+        .btn-primary-custom:hover {
+            background: #104d91;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-light-custom {
+            background: white;
+            color: #24558f;
+            border: 1px solid #dce7f5;
+        }
+
+        .btn-light-custom:hover {
+            background: #eaf3ff;
+            color: #174b86;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #98a5b7;
+            font-size: 10px;
+            margin-top: 45px;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                text-align: center;
+                padding: 0;
+            }
+
+            .brand i {
+                font-size: 23px;
+                margin: 0;
+            }
+
+            .brand small,
+            .nav-text {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-link i {
+                font-size: 18px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 18px 13px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .user-badge {
+                display: none;
+            }
+
+            .profile-hero {
+                padding: 25px 18px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-details h3 {
+                font-size: 20px;
+            }
+
+            .security-card {
+                padding: 8px 14px;
+            }
+
+            .security-item {
+                gap: 10px;
+            }
+
+            .security-item p {
+                font-size: 9px;
+            }
+
+            .status {
+                font-size: 9px;
+                padding: 5px 8px;
+            }
+
+            .btn-custom {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-brain"></i> Auto<span>ML</span>
+            <small>MACHINE LEARNING STUDIO</small>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('workspace') }}" class="nav-link">
+            <i class="fa-solid fa-flask"></i>
+            <span class="nav-text">AutoML Studio</span>
+        </a>
+
+        <a href="{{ url_for('preprocessing') }}" class="nav-link">
+            <i class="fa-solid fa-filter"></i>
+            <span class="nav-text">Preprocessing</span>
+        </a>
+
+        <a href="{{ url_for('prediction') }}" class="nav-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span class="nav-text">Prediction</span>
+        </a>
+
+        <a href="{{ url_for('about') }}" class="nav-link">
+            <i class="fa-solid fa-circle-info"></i>
+            <span class="nav-text">About Project</span>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="nav-link active">
+            <i class="fa-solid fa-user"></i>
+            <span class="nav-text">My Profile</span>
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="nav-text">Logout</span>
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+            <div>
+                <h2>My Profile</h2>
+                <p>Manage your account and personal information</p>
+            </div>
+
+            <div class="user-badge">
+                <i class="fa-solid fa-circle-user me-2"></i>
+                My Account
+            </div>
+        </div>
+
+        <!-- PROFILE HERO -->
+
+        <section class="profile-hero">
+
+            <div class="avatar">
+                {{ user_name[0]|upper if user_name else 'U' }}
+            </div>
+
+            <div class="profile-details">
+                <h3>{{ user_name }}</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    {{ user_email }}
+                </p>
+
+                <span class="account-tag">
+                    <i class="fa-solid fa-shield-halved me-1"></i>
+                    Registered User
+                </span>
+            </div>
+
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-id-card me-2"></i>
+            Personal Information
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <small>Full Name</small>
+                    <h6>{{ user_name }}</h6>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <small>Email Address</small>
+                    <h6>{{ user_email }}</h6>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <small>Account Type</small>
+                    <h6>Standard User</h6>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT SECURITY -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-lock me-2"></i>
+            Account Security
+        </h5>
+
+        <div class="security-card">
+
+            <div class="security-item">
+
+                <div class="security-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h6>Account Protection</h6>
+                    <p>Your account information is displayed securely.</p>
+                </div>
+
+                <span class="status">Active</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <div class="security-icon">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                </div>
+
+                <div>
+                    <h6>Email Information</h6>
+                    <p>Your registered email address is shown above.</p>
+                </div>
+
+                <span class="status">Available</span>
+
+            </div>
+
+            <div class="security-item">
+
+                <div class="security-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <div>
+                    <h6>AutoML Workspace</h6>
+                    <p>Access your machine learning workspace and models.</p>
+                </div>
+
+                <span class="status">Ready</span>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="action-buttons">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn-custom btn-primary-custom">
+
+                <i class="fa-solid fa-house"></i>
+                Back to Dashboard
+
+            </a>
+
+            <a href="{{ url_for('workspace') }}"
+               class="btn-custom btn-light-custom">
+
+                <i class="fa-solid fa-rocket"></i>
+                Open AutoML Studio
+
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="btn-custom btn-light-custom">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 AutoML Predictive Intelligence Platform.
+            All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>

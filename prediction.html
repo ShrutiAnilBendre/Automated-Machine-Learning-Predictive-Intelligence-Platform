@@ -1,0 +1,1070 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Center | AutoML Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7ff;
+            color: #263b59;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 17px;
+            background: linear-gradient(180deg, #102d59, #1763b5);
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 5px 0 20px rgba(16,45,89,0.08);
+        }
+
+        .brand {
+            padding: 5px 12px 30px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+        }
+
+        .brand h4 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #65d0ff;
+        }
+
+        .brand small {
+            font-size: 10px;
+            color: #c4dcf8;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #a9c9ef;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 24px 12px 12px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #dceaff;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255,255,255,0.17);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #65d0ff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .page-heading {
+            font-size: 25px;
+            font-weight: 700;
+            color: #153765;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: #8492a8;
+            margin: 0;
+        }
+
+        .user-profile {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(30,60,100,0.05);
+            border: 1px solid #e8eef8;
+            font-size: 12px;
+            font-weight: 600;
+            color: #31577f;
+        }
+
+        .user-profile i {
+            color: #1769bd;
+            font-size: 21px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #1455a0, #287fe0, #53b7ed);
+            color: white;
+            border-radius: 20px;
+            padding: 34px 35px;
+            margin-bottom: 27px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(23,99,181,0.17);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 35px solid rgba(255,255,255,0.07);
+            border-radius: 50%;
+            right: 110px;
+            top: -130px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            right: -35px;
+            bottom: -85px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 13px;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 12px;
+            color: #e0efff;
+            margin-bottom: 0;
+            line-height: 1.8;
+            max-width: 590px;
+        }
+
+        .hero-icon {
+            position: absolute;
+            right: 55px;
+            top: 32px;
+            font-size: 85px;
+            color: rgba(255,255,255,0.15);
+            z-index: 1;
+        }
+
+        /* MODEL INFORMATION */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 21px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(35,70,110,0.045);
+            border: 1px solid #e8eef8;
+            transition: all 0.3s ease;
+            min-width: 0;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: #8dc5fa;
+            box-shadow: 0 8px 20px rgba(30,90,160,0.08);
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            background: #eaf3ff;
+            color: #1769bd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+
+        .info-card h6 {
+            font-size: 11px;
+            color: #8795a9;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        .info-card h4 {
+            font-size: 15px;
+            color: #19385f;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: white;
+            border-radius: 18px;
+            padding: 27px;
+            box-shadow: 0 5px 20px rgba(35,70,110,0.045);
+            border: 1px solid #e8eef8;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #153765;
+            margin-bottom: 6px;
+        }
+
+        .section-heading i {
+            color: #2473c8;
+        }
+
+        .section-description {
+            font-size: 11px;
+            color: #8a97aa;
+            margin-bottom: 23px;
+            line-height: 1.7;
+        }
+
+        /* FORM */
+
+        .feature-box {
+            background: #f9fbff;
+            border: 1px solid #e6edf7;
+            padding: 17px;
+            border-radius: 14px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:focus-within {
+            border-color: #78b8f0;
+            background: #ffffff;
+            box-shadow: 0 5px 16px rgba(30,90,160,0.06);
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #43546c;
+            margin-bottom: 9px;
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .form-control {
+            border: 1px solid #dce6f3;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            background: #ffffff;
+            color: #31577f;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #328fe0;
+            box-shadow: 0 0 0 3px rgba(50,143,224,0.12);
+        }
+
+        .input-hint {
+            font-size: 9px;
+            color: #9aa7b8;
+            margin-top: 7px;
+            display: block;
+        }
+
+        /* BUTTONS */
+
+        .btn-predict {
+            background: linear-gradient(120deg, #1769bd, #328fe0);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 24px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-predict:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(23,105,189,0.25);
+        }
+
+        .btn-predict:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        .btn-reset {
+            background: #edf3fb;
+            color: #315477;
+            border: 1px solid #e0e9f5;
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #e2edfa;
+            color: #174f91;
+        }
+
+        /* RESULT CARD */
+
+        .result-card {
+            background: linear-gradient(135deg, #eaf4ff, #f6faff);
+            border: 1px solid #cfe3fb;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 27px;
+        }
+
+        .result-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #16834b;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .result-check {
+            width: 34px;
+            height: 34px;
+            background: #e0f5e9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .result-label {
+            color: #71839a;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            color: #1769bd;
+            font-size: 25px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .result-note {
+            color: #8492a8;
+            font-size: 10px;
+            margin-top: 9px;
+        }
+
+        /* PROBABILITIES */
+
+        .probability-section {
+            border-top: 1px solid #d8e8f8;
+            margin-top: 23px;
+            padding-top: 20px;
+        }
+
+        .probability-section h6 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #24466f;
+            margin-bottom: 18px;
+        }
+
+        .probability-row {
+            margin-top: 15px;
+        }
+
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 8px;
+            color: #43546c;
+        }
+
+        .probability-label span {
+            overflow-wrap: anywhere;
+        }
+
+        .probability-label strong {
+            color: #1769bd;
+            white-space: nowrap;
+        }
+
+        .progress {
+            height: 9px;
+            border-radius: 20px;
+            background: #dce9f8;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #1769bd, #45a8ee);
+            border-radius: 20px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            background: #f9fbff;
+            border: 1px dashed #cbd9eb;
+            border-radius: 15px;
+        }
+
+        .empty-icon {
+            width: 78px;
+            height: 78px;
+            background: #eaf3ff;
+            border-radius: 23px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: #5d9bdc;
+        }
+
+        .empty-state h5 {
+            color: #24466f;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #8a97aa;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: #9aa7b8;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+            .info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 10px;
+            }
+
+            .brand {
+                padding: 5px 5px 25px;
+                text-align: center;
+            }
+
+            .brand h4 {
+                font-size: 0;
+            }
+
+            .brand h4 span {
+                font-size: 20px;
+            }
+
+            .brand small,
+            .menu-title {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 8px;
+                font-size: 0;
+            }
+
+            .nav-link i {
+                font-size: 18px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 25px 22px;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+            }
+
+            .page-heading {
+                font-size: 21px;
+            }
+
+            .content-card {
+                padding: 19px;
+            }
+
+            .result-value {
+                font-size: 21px;
+            }
+
+            .btn-predict,
+            .btn-reset {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h4>Auto<span>ML</span></h4>
+        <small>MACHINE LEARNING STUDIO</small>
+    </div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <a href="{{ url_for('dashboard') }}" class="nav-link">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('workspace') }}" class="nav-link">
+        <i class="fa-solid fa-laptop-code"></i>
+        AutoML Studio
+    </a>
+
+    <a href="{{ url_for('preprocessing') }}" class="nav-link">
+        <i class="fa-solid fa-filter"></i>
+        Preprocessing
+    </a>
+
+    <a href="{{ url_for('prediction') }}" class="nav-link active">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Prediction Center
+    </a>
+
+    <div class="menu-title">Account</div>
+
+    <a href="{{ url_for('profile') }}" class="nav-link">
+        <i class="fa-solid fa-user"></i>
+        My Profile
+    </a>
+
+    <a href="{{ url_for('about') }}" class="nav-link">
+        <i class="fa-solid fa-circle-info"></i>
+        About Project
+    </a>
+
+    <a href="{{ url_for('logout') }}" class="nav-link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h1 class="page-heading">Prediction Center</h1>
+            <p class="page-subtitle">
+                Generate predictions using your trained machine learning model.
+            </p>
+        </div>
+
+        <div class="user-profile">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>{{ session.get('full_name', 'User') }}</span>
+        </div>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="fa-solid fa-sparkles me-1"></i>
+                INTELLIGENT MODEL PREDICTION
+            </span>
+
+            <h2>
+                <i class="fa-solid fa-brain me-2"></i>
+                AI Prediction Workspace
+            </h2>
+
+            <p>
+                Enter your feature values and let your trained machine learning
+                model generate predictions. View your results instantly in one place.
+            </p>
+
+        </div>
+
+        <i class="fa-solid fa-brain hero-icon"></i>
+
+    </section>
+
+
+    {% if trained %}
+
+        <!-- MODEL INFORMATION -->
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h6>Selected Algorithm</h6>
+                <h4>{{ algorithm }}</h4>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+
+                <h6>Problem Type</h6>
+                <h4>{{ problem_type }}</h4>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <h6>Target Column</h6>
+                <h4>{{ target_column }}</h4>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREDICTION FORM -->
+
+        <section class="content-card">
+
+            <h3 class="section-heading">
+                <i class="fa-solid fa-sliders me-2"></i>
+                Enter Prediction Details
+            </h3>
+
+            <p class="section-description">
+                Provide values for all required input features to generate a prediction.
+            </p>
+
+
+            {% if feature_columns %}
+
+                <form method="POST"
+                      action="{{ url_for('prediction') }}"
+                      id="predictionForm">
+
+                    <div class="row g-4">
+
+                        {% for feature in feature_columns %}
+
+                            <div class="col-md-6">
+
+                                <div class="feature-box">
+
+                                    <label class="form-label" for="feature_{{ loop.index }}">
+                                        <i class="fa-solid fa-circle-dot me-1"
+                                           style="color:#328fe0;font-size:9px;"></i>
+                                        {{ feature }}
+                                    </label>
+
+                                    {% if feature in numeric_columns %}
+
+                                        <input
+                                            type="number"
+                                            step="any"
+                                            id="feature_{{ loop.index }}"
+                                            name="{{ feature }}"
+                                            class="form-control"
+                                            placeholder="Enter {{ feature }}"
+                                            value="{{ request.form.get(feature, '') }}"
+                                            required
+                                        >
+
+                                        <small class="input-hint">
+                                            Enter a numerical value
+                                        </small>
+
+                                    {% else %}
+
+                                        <input
+                                            type="text"
+                                            id="feature_{{ loop.index }}"
+                                            name="{{ feature }}"
+                                            class="form-control"
+                                            placeholder="Enter {{ feature }}"
+                                            value="{{ request.form.get(feature, '') }}"
+                                            required
+                                        >
+
+                                        <small class="input-hint">
+                                            Enter a text or category value
+                                        </small>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+
+                        <button type="submit" class="btn-predict" id="predictBtn">
+
+                            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+                            <span id="predictText">Generate Prediction</span>
+
+                        </button>
+
+                        <button type="reset" class="btn-reset">
+
+                            <i class="fa-solid fa-rotate-left me-2"></i>
+                            Reset Values
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+
+                    <h5>No Input Features Found</h5>
+
+                    <p>
+                        Please upload a valid dataset and train your model again.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- PREDICTION RESULT -->
+
+            {% if prediction_result is not none %}
+
+                <div class="result-card">
+
+                    <div class="result-top">
+
+                        <div class="result-check">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        Prediction Generated Successfully
+
+                    </div>
+
+                    <div class="result-label">
+                        Model Prediction Result
+                    </div>
+
+                    <div class="result-value">
+                        {{ prediction_result }}
+                    </div>
+
+                    <p class="result-note">
+                        Result generated using {{ algorithm }}.
+                    </p>
+
+
+                    <!-- CLASSIFICATION PROBABILITIES -->
+
+                    {% if probabilities %}
+
+                        <div class="probability-section">
+
+                            <h6>
+                                <i class="fa-solid fa-chart-column me-2"
+                                   style="color:#2473c8;"></i>
+                                Class Probability
+                            </h6>
+
+                            {% for item in probabilities %}
+
+                                <div class="probability-row">
+
+                                    <div class="probability-label">
+
+                                        <span>{{ item.class }}</span>
+
+                                        <strong>
+                                            {{ item.probability }}%
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress">
+
+                                        <div
+                                            class="progress-bar"
+                                            role="progressbar"
+                                            style="width: {{ item.probability }}%;"
+                                            aria-valuenow="{{ item.probability }}"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+    {% else %}
+
+        <!-- MODEL NOT TRAINED -->
+
+        <section class="content-card">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h5>Model Not Trained Yet</h5>
+
+                <p>
+                    Train a machine learning model in your workspace
+                    before generating predictions.
+                </p>
+
+                <a href="{{ url_for('workspace') }}"
+                   class="btn-predict d-inline-block text-decoration-none mt-4">
+
+                    <i class="fa-solid fa-laptop-code me-2"></i>
+                    Go to Workspace
+
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        © 2026 AutoML Pro | Intelligent Machine Learning Platform
+    </div>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const predictionForm = document.getElementById("predictionForm");
+
+    if (predictionForm) {
+        predictionForm.addEventListener("submit", function () {
+
+            const button = document.getElementById("predictBtn");
+            const text = document.getElementById("predictText");
+
+            if (button && text) {
+                button.disabled = true;
+                text.textContent = "Generating...";
+
+                button.querySelector("i").className =
+                    "fa-solid fa-spinner fa-spin me-2";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

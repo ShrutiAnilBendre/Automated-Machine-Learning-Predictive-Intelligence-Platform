@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | AutoML</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="login-icon">🤖</div>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join the AutoML Predictive Intelligence Platform
+        </p>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Registration Form -->
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Full Name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+        <div class="footer">
+            © 2026 AutoML | Machine Learning Platform
+        </div>
+
+    </div>
+
+</body>
+</html>

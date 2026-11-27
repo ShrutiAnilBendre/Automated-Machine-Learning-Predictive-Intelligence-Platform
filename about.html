@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project | AutoML Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f3f7ff;
+            color: #263b59;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            background: linear-gradient(180deg, #102d59, #1763b5);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 42px;
+            padding-left: 10px;
+            color: white;
+            letter-spacing: .3px;
+        }
+
+        .brand i {
+            color: #70d7ff;
+            margin-right: 9px;
+        }
+
+        .brand span {
+            color: #70d7ff;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 8px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #b9d9fa;
+            margin-left: 35px;
+            margin-top: -3px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #9dbde4;
+            padding: 0 12px;
+            margin: 10px 0 12px;
+        }
+
+        .nav-link {
+            color: #dceaff;
+            padding: 13px 15px;
+            margin-bottom: 9px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.17);
+            transform: translateX(4px);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .logout-link {
+            color: #ffdede;
+            border-top: 1px solid rgba(255,255,255,.12);
+            border-radius: 0;
+            padding-top: 20px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 35px 40px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #153765;
+        }
+
+        .topbar p {
+            color: #8492a7;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 30px;
+            color: #2465ae;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(20,60,110,.07);
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg,#1455a0,#287fe0,#53b7ed);
+            border-radius: 22px;
+            padding: 42px 38px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(34,112,202,.18);
+            margin-bottom: 30px;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 260px;
+            height: 260px;
+            right: -60px;
+            top: -140px;
+        }
+
+        .hero::after {
+            width: 150px;
+            height: 150px;
+            right: 210px;
+            bottom: -110px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.18);
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 17px;
+            border: 1px solid rgba(255,255,255,.16);
+        }
+
+        .hero h1 {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 13px;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #e5f3ff;
+            margin: 0;
+        }
+
+        .hero-icon {
+            position: absolute;
+            right: 65px;
+            bottom: 25px;
+            font-size: 105px;
+            color: rgba(255,255,255,.18);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: #183e6d;
+            margin-bottom: 17px;
+        }
+
+        .section-heading i {
+            color: #2473c8;
+        }
+
+        .section-description {
+            color: #8492a7;
+            font-size: 11px;
+            margin-top: -9px;
+            margin-bottom: 20px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro-card {
+            background: white;
+            border: 1px solid #e8eef7;
+            border-radius: 18px;
+            padding: 27px;
+            box-shadow: 0 5px 18px rgba(30,70,120,.045);
+        }
+
+        .intro-card p {
+            font-size: 12px;
+            line-height: 2;
+            color: #718198;
+            margin: 0;
+        }
+
+        .intro-highlight {
+            color: #1769bd;
+            font-weight: 700;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e8eef7;
+            border-radius: 18px;
+            padding: 24px;
+            height: 100%;
+            box-shadow: 0 5px 18px rgba(30,70,120,.045);
+            transition: .3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30,70,120,.09);
+        }
+
+        .card-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 13px;
+            background: #eaf3ff;
+            color: #2875cb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .content-card h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #24466f;
+            margin-bottom: 10px;
+        }
+
+        .content-card p {
+            font-size: 11px;
+            color: #8492a7;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* PROCESS */
+
+        .process-card {
+            background: white;
+            border: 1px solid #e8eef7;
+            border-radius: 17px;
+            padding: 23px 15px;
+            text-align: center;
+            height: 100%;
+            transition: .3s;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(30,70,120,.08);
+        }
+
+        .process-number {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: linear-gradient(120deg,#1769bd,#54a8ed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 5px 12px rgba(23,105,189,.18);
+        }
+
+        .process-card h6 {
+            font-size: 12px;
+            font-weight: 700;
+            color: #24466f;
+            margin-bottom: 8px;
+        }
+
+        .process-card p {
+            font-size: 10px;
+            color: #8996a9;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* TECHNOLOGIES */
+
+        .tech-card {
+            background: white;
+            border: 1px solid #e8eef7;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(30,70,120,.045);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tech-item {
+            background: #edf5ff;
+            border: 1px solid #dceaff;
+            color: #2766a9;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            transition: .3s;
+        }
+
+        .tech-item:hover {
+            background: #dcecff;
+            transform: translateY(-3px);
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(120deg,#153d70,#2479cb);
+            border-radius: 20px;
+            padding: 32px;
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 11px;
+            color: #dceeff;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1763b5;
+            padding: 11px 23px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .cta-button:hover {
+            background: #e9f3ff;
+            transform: translateY(-3px);
+            color: #104d91;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #98a5b7;
+            font-size: 10px;
+            margin-top: 35px;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                text-align: center;
+                padding: 0;
+            }
+
+            .brand i {
+                font-size: 23px;
+                margin: 0;
+            }
+
+            .brand small,
+            .brand-text,
+            .nav-label,
+            .nav-link span {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-link i {
+                font-size: 18px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 25px;
+            }
+
+            .logout-link {
+                border-top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 18px 13px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .user-badge {
+                display: none;
+            }
+
+            .hero {
+                padding: 30px 22px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .section-heading {
+                font-size: 16px;
+            }
+
+            .content-card,
+            .intro-card,
+            .tech-card {
+                padding: 20px;
+            }
+
+            .cta {
+                padding: 27px 18px;
+            }
+
+            .process-card {
+                padding: 19px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-brain"></i> Auto<span>ML</span>
+            <small>MACHINE LEARNING STUDIO</small>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('workspace') }}" class="nav-link">
+            <i class="fa-solid fa-flask"></i>
+            <span>AutoML Studio</span>
+        </a>
+
+        <a href="{{ url_for('preprocessing') }}" class="nav-link">
+            <i class="fa-solid fa-filter"></i>
+            <span>Preprocessing</span>
+        </a>
+
+        <a href="{{ url_for('prediction') }}" class="nav-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Prediction</span>
+        </a>
+
+        <div class="nav-label">PREFERENCES</div>
+
+        <a href="{{ url_for('about') }}" class="nav-link active">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About Project</span>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="nav-link">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+            <div>
+                <h2>About Project</h2>
+                <p>Discover the technology behind intelligent predictions</p>
+            </div>
+
+            <div class="user-badge">
+                <i class="fa-solid fa-user-circle me-2"></i>
+                {{ session.get('user_name', 'User') }}
+            </div>
+        </div>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+                    Artificial Intelligence & Machine Learning
+                </span>
+
+                <h1>AutoML Predictive Intelligence Platform</h1>
+
+                <p>
+                    A smart machine learning platform designed to simplify
+                    the model-building process. Upload datasets, explore
+                    machine learning algorithms, train models and generate
+                    predictions through one easy-to-use interface.
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-brain hero-icon"></i>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-circle-info me-2"></i>
+            Project Introduction
+        </h5>
+
+        <div class="intro-card mb-4">
+
+            <p>
+                The <span class="intro-highlight">AutoML Predictive Intelligence Platform</span>
+                is a web-based application that makes machine learning
+                easier and more accessible. It allows users to upload
+                structured datasets in CSV format, select a target column,
+                choose a problem type and train machine learning models.
+                The platform helps users understand model performance
+                and use trained models to generate predictions.
+            </p>
+
+        </div>
+
+        <!-- PROJECT OBJECTIVES -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-bullseye me-2"></i>
+            Project Objectives
+        </h5>
+
+        <p class="section-description">
+            Main goals of developing this intelligent platform.
+        </p>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+
+                    <h5>Automate Model Training</h5>
+
+                    <p>
+                        Simplify the machine learning workflow by helping
+                        users train models through an easy interface.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <h5>Save Time and Effort</h5>
+
+                    <p>
+                        Reduce repetitive manual work involved in selecting
+                        and testing machine learning algorithms.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h5>Generate Predictions</h5>
+
+                    <p>
+                        Use trained machine learning models to make
+                        predictions from new input data.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KEY FEATURES -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-star me-2"></i>
+            Key Features
+        </h5>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+
+                    <h5>CSV Dataset Upload</h5>
+
+                    <p>
+                        Upload structured datasets in CSV format for
+                        machine learning analysis and model training.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h5>Algorithm Training</h5>
+
+                    <p>
+                        Train supported machine learning algorithms
+                        according to the selected problem type.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+
+                    <h5>Model Evaluation</h5>
+
+                    <p>
+                        Compare model performance using suitable
+                        evaluation metrics.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+
+                    <h5>Prediction System</h5>
+
+                    <p>
+                        Generate predictions using a trained model
+                        and provide the required input values.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- WORKING PROCESS -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-diagram-project me-2"></i>
+            How the Platform Works
+        </h5>
+
+        <p class="section-description">
+            A simple step-by-step machine learning workflow.
+        </p>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h6>Upload Dataset</h6>
+                    <p>Upload your CSV dataset into the platform.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h6>Select Target</h6>
+                    <p>Choose the target column and problem type.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h6>Train Models</h6>
+                    <p>Train and evaluate supported algorithms.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h6>Make Predictions</h6>
+                    <p>Use the trained model to predict new results.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MACHINE LEARNING ALGORITHMS -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-microchip me-2"></i>
+            Machine Learning Algorithms
+        </h5>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+
+                    <h5>Decision Tree</h5>
+
+                    <p>
+                        A tree-based algorithm used for classification
+                        and regression tasks.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+
+                    <h5>Random Forest</h5>
+
+                    <p>
+                        An ensemble learning algorithm that combines
+                        multiple decision trees.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-vector-square"></i>
+                    </div>
+
+                    <h5>Support Vector Machine</h5>
+
+                    <p>
+                        An algorithm that finds decision boundaries
+                        for classification tasks.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h5>Linear Regression</h5>
+
+                    <p>
+                        A regression algorithm used to predict
+                        continuous numerical values.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+
+                    <h5>K-Nearest Neighbors</h5>
+
+                    <p>
+                        An algorithm that makes predictions using
+                        nearby data points.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h5>Logistic Regression</h5>
+
+                    <p>
+                        A classification algorithm used to estimate
+                        the probability of a class.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TECHNOLOGIES -->
+
+        <h5 class="section-heading">
+            <i class="fa-solid fa-code me-2"></i>
+            Technologies Used
+        </h5>
+
+        <div class="tech-card mb-4">
+
+            <div class="tech-list">
+
+                <span class="tech-item">
+                    <i class="fa-brands fa-python"></i> Python
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-solid fa-flask"></i> Flask
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-brands fa-html5"></i> HTML5
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-brands fa-css3-alt"></i> CSS3
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-brands fa-js"></i> JavaScript
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-brands fa-bootstrap"></i> Bootstrap
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-solid fa-table"></i> Pandas
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-solid fa-calculator"></i> NumPy
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-solid fa-robot"></i> Scikit-learn
+                </span>
+
+                <span class="tech-item">
+                    <i class="fa-solid fa-database"></i> SQL Server
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- APPLICATIONS AND FUTURE SCOPE -->
+
+        <div class="row g-3">
+
+            <div class="col-lg-6">
+                <div class="content-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <h5>Applications</h5>
+
+                    <p>
+                        Machine learning platforms can support data-driven
+                        work in education, business, agriculture, finance,
+                        healthcare research and other fields.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="content-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <h5>Future Scope</h5>
+
+                    <p>
+                        Future improvements may include additional
+                        algorithms, advanced data visualization,
+                        automated preprocessing, model comparison
+                        and deployment features.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CTA -->
+
+        <div class="cta">
+
+            <h4>
+                <i class="fa-solid fa-brain me-2"></i>
+                Making Machine Learning Simpler
+            </h4>
+
+            <p>
+                Explore your data, train intelligent models and
+                discover the power of predictive analytics.
+            </p>
+
+            <a href="{{ url_for('workspace') }}" class="cta-button">
+                Explore AutoML Studio
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 AutoML Predictive Intelligence Platform.
+            All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>
